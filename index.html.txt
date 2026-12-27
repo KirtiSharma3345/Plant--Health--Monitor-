@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leafwatch – Plant Health Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p style="text-align: center;">Demo values: no physical sensor is connected</p>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="logo">🌿</span>
+      <div>
+        <h1>Leafwatch</h1>
+        <p id="upd">Connecting…</p>
+      </div>
+    </div>
+    <div class="live"><span class="dot"></span>Live</div>
+  </header>
+
+  <nav class="pills" id="pills" aria-label="Select plant"></nav>
+  <section class="card finder">
+  <h3>🔍 Plant Finder</h3>
+  <p class="finder-sub">Search any plant to see care info, then add it to your monitor.</p>
+  <div class="search">
+    <input id="plantQ" list="plantList" placeholder="e.g. Aloe vera, Tulsi, Orchid" aria-label="Plant name" autocomplete="off">
+    <button id="plantGo" class="btn-main">Search</button>
+  </div>
+  <datalist id="plantList"></datalist>
+  <div id="finderResult" class="result" hidden></div>
+</section>
+<section class="card scan">
+  <h3>📷 Plant Health Scan</h3>
+  <p class="finder-sub">Take or choose a close photo of a leaf. The scan runs on your device, and a copy of the photo is saved on the server.</p>
+  <p id="saveMsg"></p>
+  <label class="btn-main file-btn">
+    📸 Take / choose photo
+    <input type="file" id="scanFile" accept="image/*" hidden>
+  </label>
+  <div id="scanOut" class="scan-out" hidden>
+    <div>
+      <canvas id="scanCv"></canvas>
+      <p class="muted small">Amber = yellowing · Red = brown / dry</p>
+    </div>
+    <div class="scan-body">
+      <div class="scan-score"><b id="scanScore">0</b><span id="scanLabel"></span></div>
+      <div id="scanBars"></div>
+      <ul id="scanNotes" class="facts"></ul>
+      <p class="muted small">This is a colour-based estimate, not a diagnosis. It cannot detect pests or diseases or identify the species.</p>
+    </div>
+  </div>
+</section>
+
+  <section class="hero" id="hero" aria-live="polite">
+    <div class="ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-bg" cx="60" cy="60" r="52"/>
+        <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"/>
+      </svg>
+      <div class="ring-txt"><b id="score">0</b><span>health</span></div>
+    </div>
+    <div class="hero-txt">
+      <h2 id="sTitle">Checking…</h2>
+      <p id="sText"></p>
+      <button id="water" class="btn">💧 Mark watered</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <article class="card metric" data-k="m">
+      <div class="m-head"><span class="ico">💧</span><span>Soil moisture</span></div>
+      <b id="vM">–</b>
+      <div class="track"><div class="band" id="bandM"></div><i class="pin" id="pinM"></i></div>
+      <small id="rM"></small>
+    </article>
+    <article class="card metric" data-k="t">
+      <div class="m-head"><span class="ico">🌡️</span><span>Temperature</span></div>
+      <b id="vT">–</b>
+      <div class="track"><div class="band" id="bandT"></div><i class="pin" id="pinT"></i></div>
+      <small id="rT"></small>
+    </article>
+    <article class="card metric" data-k="h">
+      <div class="m-head"><span class="ico">☁️</span><span>Humidity</span></div>
+      <b id="vH">–</b>
+      <div class="track"><div class="band" id="bandH"></div><i class="pin" id="pinH"></i></div>
+      <small id="rH"></small>
+    </article>
+    <article class="card metric" data-k="l">
+      <div class="m-head"><span class="ico">☀️</span><span>Light</span></div>
+      <b id="vL">–</b>
+      <div class="track"><div class="band" id="bandL"></div><i class="pin" id="pinL"></i></div>
+      <small id="rL"></small>
+    </article>
+  </section>
+
+  <section class="card chart">
+    <div class="card-head">
+      <h3>Last 60 readings</h3>
+      <div class="legend">
+        <span><i style="background:#4aa3df"></i>Moisture</span>
+        <span><i style="background:#f08a3c"></i>Temp</span>
+        <span><i style="background:#9a6ad8"></i>Humidity</span>
+      </div>
+    </div>
+    <canvas id="cv"></canvas>
+  </section>
+
+  <section class="card log">
+    <h3>Alerts</h3>
+    <ul id="alerts"><li class="empty">All quiet. Alerts will show up here.</li></ul>
+  </section>
+  <footer class="foot">
+    <p>&copy; <span id="year">2026</span> Leafwatch. All rights reserved.</p>
+    <p>Made by <strong>Kirti Sharma</strong></p>
+  </footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
